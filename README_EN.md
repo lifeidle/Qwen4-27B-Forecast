@@ -1,3 +1,47 @@
+# Qwen4-27B Forecast
+
+> From Qwen3.8-27B benchmarks to Qwen4-27B tracking — the same 27B sweet spot, one 24GB card, an ongoing log.
+
+[中文版 →](./README.md) ｜ [Original benchmark archive →](#qwen38-27b-benchmark-archive) ｜ [Evidence log →](./docs/qwen4-evidence-log.md)
+
+---
+
+## 🔴 Qwen4-27B latest news (newest first)
+
+> Grades: 🟢 primary ｜ 🟡 code clues/media ｜ 🔴 rumor/hoax
+> Updated 2026-12-04. **27B weights still not released.**
+
+| Time | News | Grade | Source |
+|---|---|:---:|---|
+| **Dec 4, 13:30** | **Qwen4-35B-A3B full specs**: 256 experts, 8 routed + 1 shared per layer; 35B language + 20B n-gram + 2B MTP; AA Intelligence Index 25, $0.55/task (1/6 of Qwen3.8-27B); Unsloth 3-bit needs 18GB RAM. Article explicitly says "35B shipped first, not the awaited 27B" | 🟢 | [Zhidongxi/Tencent](https://news.qq.com/rain/a/20261204A0925T00) |
+| **Dec 4** | **Hugging Face official blog** "Welcome Qwen 4: Cutting-edge intelligence on-device" — no params, license, dates, or any mention of 27B | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
+| **Dec 4, 02:09 UTC** | Transformers **v5.26.0** released, Qwen4 / Qwen4 MoE stable, example checkpoint `Qwen/Qwen4-27B` | 🟢 | [GitHub Releases](https://github.com/huggingface/transformers/releases) |
+| **Dec 3** | PR #51678 "Add qwen4" merged (vasqu, 20 commits / +6977 lines), adds `Qwen4ForCausalLM`, `Qwen4ForConditionalGeneration` | 🟢 | [PR #51678](https://github.com/huggingface/transformers/pull/51678) |
+| **Dec 1** | Three Qwen4 variants spotted in OpenVINO / SGLang / ROCm PRs: 4B, 27B (dense), 35B-A3B (MoE); 27B INT4 tested on Intel Arc Pro B70, logits match CPU FP32 | 🟡 | [AlexTech](https://www.alextech.ai/en/news/qwen4-spotted-in-three-variants-across-openvino-sglang-and-rocm) |
+| **Nov 29** | X user @ItsmeAjayKV claimed "Qwen4-27B adopts Loop Transformer" — **fact-check rejected**: citation chain true, inference chain zero official evidence | 🔴 | [BestHub fact-check](https://besthub.dev/articles/qwen4-27b-loop-transformer-claim-fact-checking-the-viral-tweet-against-inkling-2-mini-7774071e017e) |
+| **Nov 26** | "Qwen4-27B-Preview" on HF was a Rickroll hoax (100% Rick, 0% weights); 52 squat repos, zero real weights | 🔴 | [Toutiao](https://www.toutiao.com/article/7712380299459494410) |
+| **Nov 16** | Qwen4-Max released: 2.4T total / 71B active / 1M context, API-only; smaller open models "coming soon" | 🟢 | Official |
+| **Oct 26** | Intel kernel PR #22 leaked 27B arch clues: 5120 hidden, 4-way residual, QSA, INT4; PR deleted (404 now) | 🟡 | [Huxiu/AI Frontline](https://www.huxiu.com/article/4900440.html) |
+| **Sep 22** | Apsara Conference announced Qwen4 family, 27B listed as open-weight tier | 🟢 | Official keynote |
+
+### Current assessment
+
+Code support is fully in place (transformers v5.26.0); **only the weights are missing**. Today's open release was 35B-A3B (MoE), not 27B — the first open model took the MoE route. Whether 27B stays dense or changes architecture remains unconfirmed.
+
+### Charts
+
+| Timeline | Evidence tiers |
+|---|---|
+| ![Timeline](./assets/qwen4-timeline.svg) | ![Evidence](./assets/qwen4-evidence-tiers.svg) |
+
+Details → [Spec expectations](./docs/qwen4-spec-expectations.md) ｜ [Evidence log](./docs/qwen4-evidence-log.md)
+
+---
+
+## Qwen3.8-27B benchmark archive
+
+> Original benchmark record preserved verbatim. The 27B class has been Apache 2.0 for two generations; the hardware math carries over.
+
 # Qwen3.8 · RTX 5090 Laptop 24GB Limit Log
 
 **The complete showdown record for the Qwen3.8 family on this 24GB laptop card — 27B Dense with dual engine routes, 3-way concurrency × 262K full window, 192-195 tok/s short-par, every number server-side timed**
