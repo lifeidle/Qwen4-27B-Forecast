@@ -7,7 +7,8 @@
 
 ## 🔴 最新消息（倒序 · 最新在最上）
 
-![最新消息网格](./assets/qwen4-news-grid.svg)
+![最新消息网格 · 浅色](./assets/qwen4-news-grid.svg#gh-light-mode-only)
+![最新消息网格 · 深色](./assets/qwen4-news-grid-dark.svg#gh-dark-mode-only)
 
 **当前判断（12-04）**：代码支持已就位（transformers v5.26.0），**发布只差权重**。今天开源的是 35B-A3B（MoE）而非 27B；27B 是否延续 dense、是否换架构，官方依旧无定论。
 
@@ -32,7 +33,8 @@
 
 ## 📊 规格预期：上代 vs Qwen4-27B
 
-![规格对比](./assets/qwen4-spec-compare.svg)
+![规格对比 · 浅色](./assets/qwen4-spec-compare.svg#gh-light-mode-only)
+![规格对比 · 深色](./assets/qwen4-spec-compare-dark.svg#gh-dark-mode-only)
 
 🟢 多模态来自 transformers v5.26.0 官方文档；🟡 架构线索来自 Intel PR #22（注：PR 原文明确无 QSA 权重、未端到端验证）；🔴 上下文与 license 为同代外推。
 
@@ -40,13 +42,15 @@
 
 ## 📈 发布进度
 
-![进度时间线](./assets/qwen4-timeline-bar.svg)
+![进度时间线 · 浅色](./assets/qwen4-timeline-bar.svg#gh-light-mode-only)
+![进度时间线 · 深色](./assets/qwen4-timeline-bar-dark.svg#gh-dark-mode-only)
 
 ---
 
 ## 💾 显存需求
 
-![显存柱状图](./assets/qwen4-vram-bars.svg)
+![显存柱状图 · 浅色](./assets/qwen4-vram-bars.svg#gh-light-mode-only)
+![显存柱状图 · 深色](./assets/qwen4-vram-bars-dark.svg#gh-dark-mode-only)
 
 **性能线索**（Intel PR #22，8×B70，32K 输入）：TP2 FP8 首 token 延迟 37.41s → 21.84s（-42%）。这是内核优化数据，**非模型质量评测**。
 
