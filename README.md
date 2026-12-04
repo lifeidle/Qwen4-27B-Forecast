@@ -1,381 +1,222 @@
 # Qwen4-27B Forecast
 
-> 从 Qwen3.8-27B 实测，到 Qwen4-27B 追踪 —— 同一个 27B 甜点尺寸，一块 24GB 显卡的持续记录。
+> 从「代码线索」追踪到「实测数据」的单一信息源。
+> 当前阶段：**观察期** · 最后更新：2026-12-04
 
-[English →](./README_EN.md) ｜ [原始实测档案 →](#qwen38-27b-实测档案) ｜ [证据日志 →](./docs/qwen4-evidence-log.md)
+**定位**：追踪 Qwen4-27B 的最新公开线索与预期表现；权重发布后切换为实测。上一代 Qwen3.8-27B 的完整实测记录已归档至 [`docs/qwen3.8-benchmark-archive.md`](./docs/qwen3.8-benchmark-archive.md)。
 
 ---
 
-## 🔴 Qwen4-27B 最新消息（倒序 · 最新在最上）
+## 最新消息（倒序 · 最新在最上）
 
-> 等级：🟢 一手 ｜ 🟡 代码线索/媒体转述 ｜ 🔴 社区传闻/恶搞
-> 再次更新：2026-12-04。**27B 权重仍未发布。**
+> 按时间从新到旧排列。等级：🟢 一手 ｜ 🟡 代码线索/媒体转述 ｜ 🔴 社区传闻/恶搞
 
 | 时间 | 消息 | 等级 | 来源 |
 |---|---|:---:|---|
 | **12-04 13:30** | **35B-A3B 完整规格披露**：256 专家、每层 8 路由+1 共享；语言 35B + n-gram 20B + MTP 2B；AA 智能指数 25 分，单任务成本 0.55 美元（Qwen3.8-27B 的 1/6）；Unsloth 3-bit 量化 18GB 内存可跑。原文明确「率先开源的是 35B，而非开发者期待的 27B」 | 🟢 | [智东西/腾讯新闻](https://news.qq.com/rain/a/20261204A0925T00) |
-| **12-04** | **Hugging Face 官方博客发文**《Welcome Qwen 4: Cutting-edge intelligence on-device》，主打端侧；**未公布任何参数、license、日期**，也未提 27B | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
+| **12-04** | **Hugging Face 官方博客发文**《Welcome Qwen 4: Cutting-edge intelligence on-device》，主打端侧；**未公布任何参数、license、日期**，也未提 27B | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4)（标题已核实，正文抓取受限） |
 | **12-04 02:09 UTC** | Transformers **v5.26.0** 正式发布，Qwen4 / Qwen4 MoE 进入 stable，示例 checkpoint 为 `Qwen/Qwen4-27B` | 🟢 | [GitHub Releases](https://github.com/huggingface/transformers/releases) |
 | **12-03** | PR #51678「Add qwen4」合并（vasqu，20 commits / +6977 行），新增 `Qwen4ForCausalLM`、`Qwen4ForConditionalGeneration` | 🟢 | [PR #51678](https://github.com/huggingface/transformers/pull/51678) |
-| **12-01** | Qwen4 三档型号在 OpenVINO / SGLang / ROCm 的 PR 中被同时点名：4B、27B（dense）、35B-A3B（MoE）；27B 在 Intel Arc Pro B70 上 INT4 测试 logits 匹配 CPU FP32 | 🟡 | [AlexTech](https://www.alextech.ai/en/news/qwen4-spotted-in-three-variants-across-openvino-sglang-and-rocm) |
-| **11-29** | X 用户 @ItsmeAjayKV 称「Qwen4-27B 采用 Loop Transformer」——**已被事实核查否证**：引用链属实，推断链零官方证据 | 🔴 | [BestHub 核查](https://besthub.dev/articles/qwen4-27b-loop-transformer-claim-fact-checking-the-viral-tweet-against-inkling-2-mini-7774071e017e) |
+| **12-01** | Qwen4 三档型号在 OpenVINO / SGLang / ROCm 的 PR 中被同时点名：4B、27B（dense）、35B-A3B（MoE）；27B 在 Intel Arc Pro B70 上 INT4 测试 logits 匹配 CPU FP32 | 🟡 | [AlexTech](https://www.alextech.ai/en/news/qwen4-spotted-in-three-variants-across-openvino-sglang-and-rocm) / [VQV](https://vqv.me/M6jQj) |
+| **11-29** | X 用户 @ItsmeAjayKV 称「Qwen4-27B 采用 Loop Transformer」——**已被事实核查否证**：引用链（Inkling 2 Mini 数据）属实，但推断链零官方证据，且推文把 27B 误读成「270」 | 🔴 | [BestHub 核查](https://besthub.dev/articles/qwen4-27b-loop-transformer-claim-fact-checking-the-viral-tweet-against-inkling-2-mini-7774071e017e) |
 | **11-26** | HF 出现「Qwen4-27B-Preview」页面，实为瑞克摇恶搞页（100% Rick, 0% 权重）；全站 52 个仓库皆为抢注，零真实权重 | 🔴 | [今日头条](https://www.toutiao.com/article/7712380299459494410) |
 | **11-16** | Qwen4-Max 发布：2.4T 总参 / 71B 激活 / 1M 上下文，仅 API 闭源；预告中小模型「陆续开源」 | 🟢 | 官方公告 |
 | **10-26** | Intel 内核 PR #22 泄露 27B 架构线索：5120 隐藏层 / 四路残差 / QSA / INT4；PR 后被删（现 404） | 🟡 | [虎嗅/AI前线](https://www.huxiu.com/article/4900440.html) |
 | **09-22** | 云栖大会官宣 Qwen4 系列，27B 列为开源权重档 | 🟢 | 官方 Keynote |
 
-### 当前判断
-
-代码支持已全部就位（transformers v5.26.0），**发布只差权重**。今天开源的是 35B-A3B（MoE）而非 27B，说明 Qwen4 首款开源型号走了 MoE 路线；27B 是否延续 dense、是否换架构，官方依旧无定论。按 Qwen3.8 节奏，27B 权重通常在旗舰发布后 10 天左右跟上，但仅供参考。
-
-### 图表
-
-| 时间线 | 证据分级 |
-|---|---|
-| ![时间线](./assets/qwen4-timeline.svg) | ![证据分级](./assets/qwen4-evidence-tiers.svg) |
-
-详细推导 → [规格预期](./docs/qwen4-spec-expectations.md) ｜ [证据日志](./docs/qwen4-evidence-log.md)
+**当前判断（12-04）**：27B 权重仍未发布。今天开源的是 35B-A3B 而非 27B，说明 Qwen4 首款开源型号走了 MoE 路线；27B 是否延续 dense、是否换架构，官方依旧没有定论。代码支持已就位，发布只差权重。
 
 ---
 
-## Qwen3.8-27B 实测档案
+## 一、当前状态
 
-> 以下为原仓库完整实测记录，保留不动。27B 这个尺寸已经连续两代走 Apache 2.0，硬件账本可直接延续。
-
-# Qwen3.8 · RTX 5090 Laptop 24GB 极限实录
-
-**Qwen3.8 家族在这块 24GB 笔记本卡上的完整对决与定版 —— 27B Dense 双引擎路线，3 路并发 × 262K 满窗，短文并发 194.8 tok/s，每个数字都是服务端计时实测**
-
-[English →](./README_EN.md) ｜ [工具脚本 →](./scripts) ｜ [原始数据 →](./data)
-
-![Model](https://img.shields.io/badge/model-Coder390%20Q2%20LynnStyle-7c3aed) ![Platform](https://img.shields.io/badge/platform-RTX%205090%20Laptop%2024GB-76b900) ![Aggregate](https://img.shields.io/badge/aggregate-192.2~194.8%20short-par-d97706) ![Context](https://img.shields.io/badge/context-262K%20×%203路-2563eb) ![Vision](https://img.shields.io/badge/vision-OCR%20级常驻-059669) ![Engine](https://img.shields.io/badge/NInfer--all%200.12-WSL2%20%2B%20Docker-0ea5e9) ![Alt](https://img.shields.io/badge/备胎-llama.cpp%20b11223%20%2B%20TWIN--TURBO-6b7280) ![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-059669)
-
----
-
-## 🥊 三大对决总览
-
-| # | 对决 | 最终答案 |
-|---|---|---|
-| **一** | **并发取舍**（10-12 定版）：单路满速 vs 多路吞吐，Q2 @ 262K 满窗 + 视觉 | **mc3 × d3 + 420K 池**：短文并发 192.2-194.8、稳态解码 126.5、单发 92.7-100.4 |
-| **二** | **部署路线**：llama.cpp 原生 vs NInfer（WSL2 + Docker） | 两条都可跑；NInfer 快 10-25%、llama.cpp 免 Docker |
-| **三** | **模型架构**：27B Dense vs Flash-Next 125B MoE | 24GB 单卡 → **27B Dense 唯一正解**；Flash-Next 需双卡起步 |
-
----
-
-## 🥊 对决一 · 并发取舍（2026-10-12 定版）：Q2 @ 262K 满窗 + 视觉
-
-**模型换小、窗口开满、并发拉高**——Q2 LynnStyle（12.6 GiB）比 Q3 轻 3.8GB，这 3.8GB 在 262K 池下全部变成并发工作区：Q3 连 2 路都起不来，**Q2 一路爬到 7 路**。
-
-### 定版配置与成绩
-
-```bash
---max-context 262144 --kv-capacity 420032 --kv-dtype rk4v4 \
---max-concurrency 3 --spec mtp --draft-tokens 3 --vision --default-reasoning-effort xhigh
+```mermaid
+stateDiagram-v2
+    [*] --> 系列官宣: 2026-09-22
+    系列官宣 --> 架构预览: 2026-08 / Qwen3.8-Flash-Next
+    架构预览 --> 内核泄露: 2026-10-26 / PR #22
+    内核泄露 --> Max发布: 2026-11-16 / 闭源 API
+    Max发布 --> 框架支持: 2026-12-03 / PR #51678
+    框架支持 --> 35B开源: 2026-12-04 / Apache 2.0
+    35B开源 --> 27B权重发布: 等待中
+    27B权重发布 --> 实测数据: 待开始
 ```
 
-| 指标 | 数值 |
-|---|---:|
-| 聚合吞吐（3 路短文并发，两批） | **192.2 / 194.8 tok/s**（稳态解码 126.5） |
-| 单发 decode | 80-83 tok/s |
-| 并发时单路 | 59-76 tok/s |
-| 上下文 | 262,144 原生满窗（池 388,032 = mc3 探针天花板 388K，排队余量 ~126K） |
-| MTP 接受率 | 48.7-61.0%（d3）；d2 档 53-65% |
-| 视觉 | ✅ OCR 级图片理解 |
-
-### 并发数怎么选（三轮会话验证，±5-9% 方差）
-
-| 路数 | 聚合 | 单路峰值 | 适合 |
-|---|---:|---:|---|
-| mc1 | 83.4（单发） | 83.4 | 极限单任务（无视觉可到 262K） |
-| mc2 | 137.9 | **87** | 双开，接近满速 |
-| mc4 | 215.3 | 77 | 均衡 |
-| **mc3 ★** | **192.2 / 194.8**（两批） | 68-74（稳态 46-63） | **定版：3 路多任务，体感与吞吐平衡** |
-| mc7 | 316.3 | 59 | 跑批极限（8 路带视觉全灭） |
-
-**三条硬规律**（48 格 + 21 格复测，三轮会话背书）：① MTP 接受率随草稿长度单调跌（d2 80% → d9 28-37%），**d5 以上是负资产**；② 每加一路 ≈ +0.5-1GB 工作区，mc7 是 262K+视觉的并发天花板；③ 池可超配到 288K（探针实测），但单请求仍封顶原生窗口 262,144。
-
-| 并发爬梯（聚合 + 单路峰值） | MTP 接受率 vs 草稿长度 |
-|---|---|
-| ![并发爬梯](assets/chart15-concurrency-ladder.svg) | ![MTP接受率](assets/chart16-mtp-acceptance.svg) |
-
-### KV 格式对决：为什么选 rk4v4（FP4）
-
-| KV 格式对决（rk4v4 胜出） | KV 池天花板（mc6 实测 288K） |
-|---|---|
-| ![KV格式](assets/chart17-kv-format.svg) | ![池天花板](assets/chart18-pool-ceiling.svg) |
-
-完整记录（含故障档案）→ [`data/q2-262k-tuning-log.md`](./data/q2-262k-tuning-log.md)
+**一句话现状**：代码已就位、权重未发布。截至 2026-12-04，官方 Qwen 组织页没有任何 Qwen4-27B 模型卡或权重文件。
 
 ---
 
-## 🥊 对决二 · 部署路线：llama.cpp 原生 vs NInfer（WSL2 + Docker）
+## 二、发布进度看板
 
-同一块 24GB 卡，两代主力方案正面对决，全部数字为服务端计时口径：
+![发布进度看板](assets/progress-board.svg)
 
-| metric | TWIN-TURBO + llama.cpp（备胎路线） | Coder390 Q2 + NInfer（定版路线） |
-|---|---:|---:|
-| 单发 decode | 74-78 tok/s | **80-83 tok/s** |
-| 并发单路峰值 | 73 | **76-100（长文首路）/ 95（mc2 × d7）** |
-| 聚合（多路） | ~115（np2） | **192-195（3 路短文）** |
-| 上下文 | 160K | **262,144 原生满窗** |
-| 部署 | ★ 双击即用 | ★★★ WSL2 + Docker（官方镜像） |
-| 质量 | 无公开三联 | GPQA 87.4% / MMLU 449 / LCB 92 |
-
-- 📊 完整数据与选型建议 → [`data/ninfer-vs-turbo.md`](./data/ninfer-vs-turbo.md)
-- 🔧 NInfer 部署实录（含 `finalizing target` 三连炸根因链、KV 格式实测单价、池天花板探针）→ [`docs/ninfer-wsl2-deployment.md`](./docs/ninfer-wsl2-deployment.md)
-
-一句话选型：**要省事、要视觉、双击即用 → llama.cpp 路线；要最快、要 262K、要真并发、不介意 Docker → NInfer 路线。** 两条路线端口互斥（8082/8083）可共存，随时切换。
-
----
-
-## 🥊 对决三 · 模型架构：27B Dense（本仓主角）vs Flash-Next 125B MoE
-
-同族两条架构路线：稠密 27B vs 125B MoE（512 专家，每 token 激活 ~6B）。Flash-Next 更聪明，但它的胃口是**双卡级**的。
-
-| | **27B Dense**（本仓） | **Flash-Next 125B MoE** |
-|---|---|---|
-| 权重 | 15.75-17.3 GB | Q2_0 **35.9 GiB** + n-gram 表 **26.8 GiB** |
-| 24GB 单卡笔记本 | ✅ 原生全 GPU + 视觉 + 6 路并发 | ❌ 装不下；专家必须主机内存/磁盘流式 |
-| 桌面 5090 短答 decode | 236 tok/s（DFlash2 官方口径） | 136 tok/s（专家全 GPU，**需 2 卡**） |
-| 专家在主机内存 | — | 74 tok/s（**−69%**） |
-| 专家磁盘冷读 | — | 25 tok/s（不可交互） |
-| 质量 | Coder390：GPQA 87.4% / MMLU 449 / LCB 92 | Q2_0（双 5090）：**AIME 93.3%** / GPQA-D 86.4% |
-| 定位 | 单卡性价比之王 | 多卡工作站的数学/推理特化 |
-
-**本仓结论**：24GB 约束下 27B Dense 是唯一能「全 GPU 常驻 + 视觉 + 多路并发」的路线。Flash-Next 的 6B 激活 MoE 在数学推理上确有上限优势（AIME 93.3%），但那需要第二张卡买单。详细数据 → [`data/dense-vs-flashnext.md`](./data/dense-vs-flashnext.md)
-
-![dense-vs-moe](assets/chart19-dense-vs-moe.svg)
-
----
-
-## 🏆 当前主力（双路线并列 · 按需切换）
-
-### 🅝 路线 N：Coder390 Q2 + NInfer（2026-10-12 定版 · 日常默认 · 内网可访问）
-
-桌面双击 **`启动本地大模型-内网8083.bat`**：自动拉起 Docker → 起容器 → 健康检查 → 打印内网地址（首次内网访问需在防火墙放行 8083）。等价命令：
-
-```powershell
-docker run -d --gpus all -p 8083:8080 --ulimit memlock=-1 --name ninfer-coder390 -v "D:\models\ninfer:/models" -v ninfer-cache:/cache ghcr.io/iamwavecut/ninfer-all:latest serve /models/Qwen3.8-27B-Coder390-EfficientThink-Q2LynnStyle-Q4MTP.ninfer --model-id qwen3.8-27b-coder390-q2-q4mtp --max-context 262144 --kv-capacity 420032 --kv-dtype rk4v4 --max-concurrency 3 --spec mtp --draft-tokens 3 --vision --default-reasoning-effort xhigh
+```mermaid
+flowchart LR
+    A["系列官宣<br/>9/22"] --> B["内核泄露<br/>10/26"] --> C["Max 发布<br/>11/16"]
+    C --> D["框架支持<br/>12/3"] --> E["35B 开源<br/>12/4"] --> F["27B 权重<br/>待发布"]
+    F --> G["实测数据<br/>待开始"]
+    style A fill:#d4edda,stroke:#28a745,color:#155724
+    style B fill:#d4edda,stroke:#28a745,color:#155724
+    style C fill:#d4edda,stroke:#28a745,color:#155724
+    style D fill:#d4edda,stroke:#28a745,color:#155724
+    style E fill:#d4edda,stroke:#28a745,color:#155724
+    style F fill:#fff3cd,stroke:#ffc107,color:#856404
+    style G fill:#f8d7da,stroke:#dc3545,color:#721c24
 ```
 
-| **3 路并发 × 262K 满窗 + 420K 池** | 聚合 **272.9**（峰值 316.3） | 单路 59-76 | 视觉 OCR 级 | 内网 `:8083` |
-|---|---|---|---|---|
+| 阶段 | 状态 | 证据强度 |
+|---|:---:|:---:|
+| 系列官宣（27B 列入开源档） | ✅ 完成 | 一手 |
+| 架构预览（Qwen3.8-Flash-Next） | ✅ 完成 | 一手 |
+| 内核代码泄露（Intel PR #22） | ✅ 完成 | 一手（已删，有存档） |
+| Qwen4-Max 发布（闭源） | ✅ 完成 | 一手 |
+| Transformers 支持合并 | ✅ 完成 | 一手 |
+| 35B-A3B 开源 | ✅ 完成 | 一手 |
+| **27B 权重发布** | ⏳ 进行中 | **无官方消息** |
+| 官方模型卡 / license | ❌ 未开始 | — |
+| 性能评测数据 | ❌ 未开始 | — |
 
-> 端点：`http://<本机IP>:8083/v1/chat/completions` · model 名 `qwen3.8-27b-coder390-q2-q4mtp` · 停止：`docker rm -f ninfer-coder390`
+---
 
-### 🅣 路线 T：TWIN-TURBO + llama.cpp（备胎 · 免 Docker）
+## 三、消息时间线
 
-![前单卡王配置](assets/chart12-champion-stack.svg)
+![消息时间线](assets/timeline.svg)
 
-**一行命令启动**（PowerShell 粘贴回车；关闭窗口即停止）：
-
-```powershell
-& "D:\llama-upstream-b11223\llama-server.exe" -m "D:\models\esatapedico\Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-L-Uncensored-NVFP4-MID-HIGH.gguf" --mmproj "D:\models\Qwen3.8-27B-quant-test\mmproj-Q8_0.gguf" -ngl 99 -fa on -fit off -c 163840 -np 1 --ctx-checkpoints 4 --load-mode none --jinja --cache-type-k q8_0 --cache-type-v q8_0 --spec-type draft-mtp --spec-draft-n-max 3 --reasoning-effort xhigh --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --host 127.0.0.1 --port 8082
+```mermaid
+timeline
+    title Qwen4-27B 关键节点
+    section 2026
+        8月 : Qwen3.8-Flash-Next 发布 / Qwen4 架构预览
+        9月22日 : 云栖大会官宣 Qwen4 系列 / 27B 列为开源档
+        10月26日 : Intel 内核 PR #22 泄露 27B 架构线索 / 后被删
+        11月16日 : Qwen4-Max 发布 / 2.4T 总参 / 仅 API
+        11月26日 : HF 出现瑞克摇恶搞页 / 52 个抢注仓库
+        12月3日 : transformers PR #51678 合并 / 示例指向 27B
+        12月4日 : Qwen4-35B-A3B 正式开源 / 27B 仍缺席
 ```
 
-路线 T 规格速览：**74-78 tok/s** 解码（MTP ~1.8×）· 160K 稳定上下文 · 视觉 3.9 秒/张 · 思考 −93%（模型层修复）。深度调优记录见下方归档与 [data/tturbo-adoption.md](data/tturbo-adoption.md)。
+---
 
-> ⚠️ 路线 T 刻意不用 `--reasoning-budget` 与 `--chat-template-file`：模型自带 10 种模式系统，旧运行时补丁与其冲突。
->
-> 📦 三件套：① [TWIN-TURBO NVFP4 MID-HIGH](https://huggingface.co/esatapedico/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-L-Uncensored-NVFP4-GGUF)（15.75 GB）· ② [mmproj](https://huggingface.co/Qwen/Qwen3.8-27B)（建议自量化 Q8_0）· ③ [llama.cpp b11223+ Windows CUDA 包](https://github.com/ggml-org/llama.cpp/releases)。国内换 `hf-mirror.com`。
+## 四、规格预期：已知 vs 推测
+
+> 图例：🟢 官方确认 ｜ 🟡 代码线索/社区推测 ｜ 🔴 未知
+
+![规格预期对照](assets/spec-expectations.svg)
+
+| 项目 | 上一代 Qwen3.8-27B | Qwen4-27B 预期 | 状态 |
+|---|---|---|:---:|
+| 参数规模 | 27B Dense | 27B Dense | 🟡 |
+| 隐藏层维度 | 5120 | 5120 | 🟡 |
+| 注意力 | GDN + 标准注意力 | GDN + QSA 稀疏注意力 | 🟡 |
+| 残差结构 | 标准残差 | 四路 Hyper-Connections + Sigmoid 门控 | 🟡 |
+| MTP | — | 原生 4-token MTP | 🟡 |
+| 上下文 | 128K 级 | 1M 级（推测） | 🔴 |
+| 多模态 | 文本 | 文本 + 图像 + 视频 | 🟢 |
+| License | Apache 2.0 | 预计 Apache 2.0 | 🔴 |
+| 量化后显存 | 4bit ≈ 16GB | 4bit ≈ 16–24GB | 🟡 |
+
+🟢 来自 transformers v5.26.0 官方文档：`Qwen4ForConditionalGeneration` 处理图像与视频输入，示例 checkpoint 为 `Qwen/Qwen4-27B`。
+
+🟡 来自 Intel PR #22（10 次提交、56 文件）与 llama.cpp 社区逆向分析。**PR 原文明确注明：未提供 QSA 权重，未完成端到端验证。**
 
 ---
 
-## 🎯 10 秒决策
+## 五、显存需求估算
 
-| 你的场景 | 选择 |
-| --- | --- |
-| 日常使用 / 内网多端访问 | **桌面双击 `启动本地大模型-内网8083.bat`**（NInfer Q2 mc2 × d4）✅ |
-| 跑批 / 多 agent 并行 | NInfer **mc7 × d3**（聚合 316.3，见对决一） |
-| 单任务极限长文 | NInfer mc1 @ 262K（无视觉）；带视觉 mc1 @ 192K |
-| 双开且每路要快 | mc2 × d2（单路 87、接受率 80.1%） |
-| 免 Docker、双击即用 | 路线 T：TWIN-TURBO 一行命令（8082） |
-| 灌 26 万 token 大材料 | Q2 262K 原生 ✅（T 路线用 q4_0 KV 备用配置，见归档） |
-| 思考停不下来 | Coder390 / TWIN-TURBO 均已**模型层修复**，无需补丁 |
+> ⚠️ 以下为理论估算 + 社区推测，**非官方数据**。实际以权重发布后的实测为准。
 
----
-
-## 🔁 复现
-
-```powershell
-# ── 路线 N（NInfer · 默认）──
-# 1. WSL2 + Docker Desktop + ghcr.io/iamwavecut/ninfer-all 镜像（见 docs/ninfer-wsl2-deployment.md）
-# 2. 模型：nerkyor Q2LynnStyle-Q4MTP.ninfer（ModelScope / hf-mirror）
-# 3. 启动
-桌面双击「启动本地大模型-内网8083.bat」    # 或 scripts/start-ninfer-lan.bat
-# 4. 验证
-curl http://127.0.0.1:8083/health         # 期望 {"status":"ok"}
-
-# ── 路线 T（llama.cpp · 备胎）──
-.\scripts\start-twin-turbo-daily.ps1      # 验证 curl http://127.0.0.1:8082/health
+```mermaid
+xychart-beta
+    title "27B 参数模型显存理论下限（GB）"
+    x-axis ["BF16", "FP8", "INT8", "INT4"]
+    y-axis "显存 GB" 0 --> 60
+    bar [54, 27, 27, 13.5]
+    line [54, 27, 27, 13.5]
 ```
 
-**验收基线**：NInfer 路线单发 106.5 tok/s、2 路短文并发 147.4 均值（服务端计时）；T 路线 74-78 tok/s。±10% 波动来自 MTP 接受率的内容随机性。
+| 精度 | 理论权重占用 | 加 KV Cache / 激活后 | 消费级显卡可行性 |
+|---|---:|---:|:---:|
+| BF16 | ~54 GB | 60 GB+ | ❌ 需多卡 |
+| FP8 | ~27 GB | 32 GB+ | ⚠️ 专业卡 |
+| INT8 | ~27 GB | 30 GB+ | ⚠️ 专业卡 |
+| INT4 | ~13.5 GB | 16–24 GB | ✅ 24G 单卡 |
 
-**测量纪律**（本项目所有数字的来源规则）：
-
-1. 只读**服务端计时**（`timings` / `/stats`），不用客户端耗时差
-2. 单发是噪声 → 结论必须**复测一致**；聚合结论至少两批
-3. 跨会话对比不可靠（±10-31% 温控/时钟方差）→ 同会话内相对排序才可信
-4. 「free 0 B」偏保守 → **真实边界必须探针实测**
-
-**测速与扫描脚本**：[`scripts/bench-one.py`](scripts/bench-one.py)（单发，读服务端 timings）· [`scripts/bench-par.py`](scripts/bench-par.py)（并发基准 + MTP 接受率）· [`scripts/matrix-round9.sh`](scripts/matrix-round9.sh)（48 格矩阵自动跑批）· [`scripts/start-ninfer-lan.bat`](scripts/start-ninfer-lan.bat)（NInfer 双击启动器）
+**性能线索**（Intel PR #22，8 张 Arc Pro B70，32K 输入）：TP2 FP8 配置下首 token 延迟从 37.41s 降至 21.84s，降幅约 42%；INT4 接近。这是**内核优化数据，不是模型质量评测**。
 
 ---
 
-## 🗄️ 归档：被否掉的方案（都有实测数据，点开看为什么）
+## 六、消息可信度决策树
 
-<details>
-
-<summary><b>❌ DFlash2 草稿（2026-09-28 测试）—— 微调模型上接受率仅 4%</b></summary>
-
-官方有 Qwen3.8-27B 配套 DFlash2 草稿（[z-lab GGUF](https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2-GGUF)，llama.cpp 支持 PR [#27342](https://github.com/ggml-org/llama.cpp/pull/27342) 已合并）。实测：Q4_K_M 草稿 + n-max 7 + 160K，**25.2 tok/s（比 MTP 慢 67%），草稿接受率 4%**（2,059 个草稿只中 86）——草稿按官方原版训练，预测不了 TWIN-TURBO 大改微调的分布。MTP 快是因为用微调自带的 nextn 头。**跑官方原版时值得开，微调上别碰。**
-
-</details>
-
-<details>  
-<summary><b>❌ NVFP4-MTP-LOW（第 1–8 轮旧主力）—— 被 TWIN-TURBO 取代</b></summary>  
-三方量化对决的速度双冠（79.6 tok/s / 200K），但输出头 Q5_0 + IQ4_XS 精度低于 MID-HIGH 的全 Q8_0，且不带 TWIN-TURBO 的模型层思考修复。完整决策：[data/tturbo-adoption.md](data/tturbo-adoption.md)。262K + q4_0 KV 备用配置保留（见 10 秒决策表）。  
-</details>
-
-<details>  
-<summary><b>❌ 192K+ 上下文（T 路线）—— VRAM 溢出 −25%</b></summary>  
-184K 起掉 12%、192K 起 −25%、224K 一样。显存 98% 满后 KV 页被换出到内存。168-176K 刀锋双峰。唯一例外：旧 NVFP4-LOW 配置下 192K 曾可用（权重更小），TWIN-TURBO 的 15.75GB 权重让悬崖前移。**NInfer + Q2 路线已突破此限：262K 满窗无悬崖（rk4v4 KV 19KB/token vs q8_0 26KB）。**  
-</details>
-
-<details>  
-<summary><b>❌ 运行时思考补丁（reasoning-budget + 模板注入）—— 与模型自带模式系统冲突</b></summary>  
-TWIN-TURBO 在权重层把过度思考训练掉了（−93%），旧双保险叠加后反而更慢、思考更多 → 退役。历史修复思路（对未微调模型仍有效）：[docs/xhigh-overthinking-fix.md](docs/xhigh-overthinking-fix.md)、[docs/reasoning-guide.md](docs/reasoning-guide.md)  
-</details>
-
-<details>  
-<summary><b>❌ 53 → 1 量化筛选中被排除的（IQ3_S / UD-Q4_K_S / SSMFIX / iMatrix 等）</b></summary>  
-筛选漏斗与排除理由：<a href="#-筛选过程-53--1">原第 8 轮前记录</a> · iMatrix 混合量化（−27% 速度）：[data/round2-new-results.md](data/round2-new-results.md) · YaRN 1M（4-5 tok/s）与 262K 硬上限：[docs/context-limits-and-yarn.md](docs/context-limits-and-yarn.md)  
-</details>
-
-<details>  
-<summary><b>❌ KV 格式 rk8v4（NInfer 路线）—— 慢 25% 且 MTP 接受率腰斩</b></summary>  
-四种 KV 格式实测（Q2 @ 262K）：rk4v4 19KB/tok **84-86 tok/s、接受率 67-74%**；fp8 32.6KB 80.7；rk8v4 28.6KB 63.6 且接受率腰斩到 44%；bf16 52.7KB 只能开 ~64-96K 池。结论：**FP4 系（rk4v4）又快又省又稳**，单针捞针三格式全部一字不差。详见 [data/q2-262k-tuning-log.md](data/q2-262k-tuning-log.md) §4。  
-</details>
-
-## 📜 调优历程
-
-| 轮次 | 主题               | 关键收获                                                                                                 |
-| -- | ---------------- | ---------------------------------------------------------------------------------------------------- |
-| 1  | **量化选型**（53 → 1） | NVFP4-LOW 胜出（速度双冠、质量打平）                                                                              |
-| 2  | **KV + MTP 调优**  | MTP n-max 3（生成 +40%）                                                                                 |
-| 3  | **思考控制**         | xhigh 修复：`--reasoning-budget` + 模板注入                                                                 |
-| 4  | **自编译引擎**        | CUDA 13.3 官方配对：prefill +13% · 修复上游 bug（[#28790](https://github.com/ggml-org/llama.cpp/issues/28790)） |
-| 5  | **上下文修正**        | `-np 1` 释放显存，150K → 180K                                                                             |
-| 6  | **穷尽复查**         | 40+ 参数全排查                                                                                            |
-| 7  | **上下文真相**        | q4_0 KV 让 256K 可用 · 静默封顶与 YaRN 真相                                                                    |
-| 8  | **模型换代**         | **TWIN-TURBO MID-HIGH 转正**：思考 −93%、全 Q8_0、补丁退役                                                       |
-| 9  | **引擎刷新（09-28）**  | 官方 b11146/b11223 CUDA 13.4：MTP 草稿启用 CUDA 图——峰值持平、**下限抬升**                                            |
-| 10 | **终局微调（09-28）**  | MTP 深度复验（3 仍最优）· DFlash2 否决 · 双流 +50% · **上下文悬崖测绘**：160K 定稿                                          |
-| 11 | **引擎换代（10-11）**  | **NInfer-all 进驻**（WSL2 + Docker）：262K 满窗、mc1-7 并发、视觉常驻、`finalizing` 故障链全部排明                        |
-| 12 | **并发定版（10-12）**  | **Coder390 Q2 转正**：省 3.8GB 换 6 路 · 48+21 格矩阵 · KV 格式对决（rk4v4 胜）· 池天花板 288K · 接受率规律实证              |
+```mermaid
+flowchart TD
+    Q["看到一条 Qwen4-27B 消息"] --> A{"来源是谁?"}
+    A -->|"Qwen 官方 / HF @Qwen / 魔搭"| B["✅ 一手可信"]
+    A -->|"GitHub PR / 官方文档"| C["✅ 可核查"]
+    A -->|"主流媒体转述"| D["⚠️ 需回溯原始来源"]
+    A -->|"匿名帖 / 内容农场 / 聚合站"| E["❌ 默认存疑"]
+    B --> F{"有权重文件?"}
+    C --> F
+    F -->|"有"| G["下载实测"]
+    F -->|"无"| H["仅作线索记录"]
+    style B fill:#d4edda,stroke:#28a745,color:#155724
+    style C fill:#d4edda,stroke:#28a745,color:#155724
+    style D fill:#fff3cd,stroke:#ffc107,color:#856404
+    style E fill:#f8d7da,stroke:#dc3545,color:#721c24
+```
 
 ---
 
-## ❓ FAQ
+## 七、证据构成
 
-**Q：上下文 262K 是输入还是输出？**  
-A：**输入 + 输出共享**。一条请求的硬上限 = max-context，输入吃掉多少输出就剩多少；输出不固定，由 EOS / max_tokens 参数 / 剩余窗口三层控制。
+![证据分级](assets/evidence-tiers.svg)
 
-**Q：Q2 量化这么狠（BPW 3.89），质量掉多少？**  
-A：官方全量三联 GPQA 177（与 FP8 持平）/ MMLU 433（−16，广度受损）/ LCB 90（持平）。65K 深处捞针一字不差。要知识广度用 Q3（但 262K 下只有 1-2 路）。
-
-**Q：为什么 mc7 是并发天花板？**  
-A：每路 0.5-1GB 工作区（buffers + 草稿 KV + 状态），mc8 带视觉必爆；mc9 是引擎硬限制（1..8）。
-
-**Q：T 路线为什么不直接开 256K？**  
-A：llama.cpp + q8_0 KV（26KB/token）下 192K 就溢出（−25%），160K 是稳定值。NInfer + rk4v4（19KB/token）+ Q2 权重已突破此限：262K 满窗无悬崖。
-
-**Q：q8_0 / rk4v4 KV 损失质量吗？**  
-A：均近无损。长文召回测试全部通过（T 路线 12K/150K 深度；NInfer 路线 65K 深处捞针一字不差）。
-
-**Q：为什么不用 vLLM / SGLang？**  
-A：无 Windows 原生支持（WSL2 里还要再套一层），且 NInfer 的共享 KV 池并发效率实测更高（3 路 192-195 tok/s）。llama.cpp 则提供免 Docker 对照。
-
-**Q：桌面版 5090 会快多少？**  
-A：prefill 快 2–3 倍、decode 快 1.5–2 倍（575W vs 145W）。容量结论可参考方法自行复测。
-
-**Q：16GB 卡怎么办？**  
-A：路线 T 换小档模型 + q8_0 KV + ~96K；NInfer 路线换更小量化档（Q2 已是当前最小，更大卡才谈得上并发）。
-
-**Q：可以同时跑两个实例吗？**  
-A：装不下两个 27B。NInfer 单容器内 mc3 并发是正解（192-195 tok/s）；llama.cpp 路线 `-np 2`。
-
-**Q：模型支持图像吗？**  
-A：两路线都原生 VLM。NInfer：Q2 包内置视觉（`--vision`，OCR 级实测）；T 路线：`--mmproj` 加载（Q8_0 自量化 600MB）。视觉组件都占显存，是并发上限的一部分。
+```mermaid
+pie title 当前流通消息的证据分布
+    "一手已核实" : 5
+    "媒体转述" : 4
+    "社区推测" : 6
+    "已证伪 / 恶搞" : 3
+```
 
 ---
 
-## 🔧 故障排查
+## 八、观测源清单
 
-### NInfer 路线
+真权重只可能从这些地方出，按优先级排序：
 
-| 症状 | 原因与解法 |
-| --- | --- |
-| `startup failed \| finalizing target`（毫秒级） | KV 池 + 工作区超显存。**显式指定 `--kv-capacity`**（auto 不可靠）、降并发或降池；默认 KV 是 bf16（52.7KB/token）必爆 |
-| mc8 / 高并发起不来 | 每路 0.5-1GB 工作区。降并发或降池（见 [data/q2-262k-tuning-log.md](data/q2-262k-tuning-log.md) §6） |
-| mc9 报错退出 | 引擎硬限制 `--max-concurrency 1..8` |
-| Docker 引擎起不来、卡「验证」 | Desktop 的 auth enforcer 连 hub.docker.com 超时（~30s+）才放行。只影响冷启动；根治 = WSL2 内直装 docker-ce |
-| mc7 × d8/d9 起不来 | **长草稿也吃工作区**——高并发时草稿长度先降档 |
-| 首启慢（路由校准 51s） | 设备 profile 存 /cache 卷；删卷会重校准 |
+| 优先级 | 源 | 地址 | 看什么 |
+|:---:|---|---|---|
+| 1 | Hugging Face @Qwen | `huggingface.co/Qwen` | 模型卡、权重文件、license |
+| 2 | 魔搭社区 | `modelscope.cn/organization/Qwen` | 国内镜像、首发 |
+| 3 | GitHub transformers | `github.com/huggingface/transformers` | 新 PR、release note |
+| 4 | Qwen 官方博客 | `qwenlm.github.io/blog` | 正式公告、技术报告 |
+| 5 | Reddit r/LocalLLaMA | — | 社区线索（需验证） |
 
-### T 路线（llama.cpp）
-
-| 症状 | 原因与解法 |
-| --- | --- |
-| 启动即退出、日志无内容 | 参数不兼容。新版引擎已移除 `--no-mmap`，用 `--load-mode none` |
-| `failed to allocate buffer for kv cache` | 上下文超出显存。降 `-c` |
-| 同配置忽快忽慢（差 20%+） | 显存 98% 满的刀锋边缘。降 ctx 到有余量的档位 |
-| 输出乱码 | 请求体未按 UTF-8 编码（写 JSON 文件 + `curl --data-binary @file`） |
+**避坑**：HF 上搜 `Qwen4-27B` 有 52 个仓库，全是第三方抢注，零真实权重、零下载。所谓「Qwen4-27B-Preview」页面是瑞克摇恶搞页（"Never gonna Qwen you up"，跑分清一色 99.9）。
 
 ---
 
-## 📚 完整数据与文档索引
+## 九、发布后转型清单
 
-### 当前路线（2026-10-11 ~ 10-12）
+当 27B 权重正式发布，按此清单把本仓库从「观察期」切到「实测期」：
 
-| 文件 | 内容 |
-| --- | --- |
-| [data/ninfer-vs-turbo.md](data/ninfer-vs-turbo.md) | **对决二总表**：两路线正面对决（定版更新） |
-| [data/q2-262k-tuning-log.md](data/q2-262k-tuning-log.md) | **对决一全记录**：Q2 @ 262K 调优（R5-R11，并发爬梯 / 48 格矩阵 / KV 对决 / 池探针） |
-| [data/dense-vs-flashnext.md](data/dense-vs-flashnext.md) | **对决三**：27B Dense vs Flash-Next 125B MoE |
-| [data/matrix-mc2-7-d2-9-mtp.csv](data/matrix-mc2-7-d2-9-mtp.csv) · [data/matrix-mc2-9-d2-9.csv](data/matrix-mc2-9-d2-9.csv) | 48 格 / 64 格原始矩阵数据 |
-| [docs/ninfer-wsl2-deployment.md](docs/ninfer-wsl2-deployment.md) | NInfer WSL2 + Docker 部署实录与故障档案 |
-| [scripts/start-ninfer-lan.bat](scripts/start-ninfer-lan.bat) | **双击启动器**（内网 8083） |
-| [scripts/matrix-round9.sh](scripts/matrix-round9.sh) · [scripts/bench-par.py](scripts/bench-par.py) · [scripts/bench-one.py](scripts/bench-one.py) | 矩阵 / 并发 / 单发基准脚本（服务端计时） |
-
-### 历史记录（T 路线 llama.cpp 时代，`data/`）
-
-| 文件 | 内容 |
-| --- | --- |
-| [2026-09-28-final-stack-tuning.md](data/2026-09-28-final-stack-tuning.md) | **第 9-10 轮**：引擎刷新 / MTP 复验 / DFlash2 / 双流 / 上下文悬崖 |
-| [tturbo-adoption.md](data/tturbo-adoption.md) | **第 8 轮**：换模决策（NInfer / Bonsai 为什么落选） |
-| [nmax-3-vs-4-comparison.md](data/nmax-3-vs-4-comparison.md) | MTP 深度严格对比（交叉设计） |
-| [context-scaling-history.md](data/context-scaling-history.md) | 上下文探索全史：88K → 256K |
-| [final-benchmark.md](data/final-benchmark.md) | 最终配置基准（8 轮稳定性 / TTFT / 视觉） |
-| [speed-results.md](data/speed-results.md) ｜ [round2-new-results.md](data/round2-new-results.md) ｜ [round3-6-latest.md](data/round3-6-latest.md) | 第 1–6 轮原始数据 |
-| [thermal-stress-12min-100rounds.txt](data/thermal-stress-12min-100rounds.txt) | 12 分钟满载散热原始日志 |
-
-### 技术文档（`docs/`）
-
-| 文件 | 内容 |
-| --- | --- |
-| [ninfer-wsl2-deployment.md](docs/ninfer-wsl2-deployment.md) | NInfer WSL2 + Docker 部署与故障档案 |
-| [dense-vs-flashnext.md（data/）](data/dense-vs-flashnext.md) | 架构对决（27B vs 125B MoE） |
-| [context-limits-and-yarn.md](docs/context-limits-and-yarn.md) | 262K 硬上限 / q4_0 / YaRN 真相 |
-| [xhigh-overthinking-fix.md](docs/xhigh-overthinking-fix.md) · [reasoning-guide.md](docs/reasoning-guide.md) | 思考控制历史方案（对未微调模型仍有效） |
+- [ ] 仓库描述改为实测定位（仓库名 `qwen4-27b-forecast` 保留）
+- [ ] 仓库描述改为「Qwen4-27B 本地实测：部署 / 量化 / 性能 / 评测」
+- [ ] README 替换为实测报告（删除本文的推测章节，保留时间线作为历史）
+- [ ] 新增 `benchmarks/` 目录，存放跑分、显存占用、推理速度
+- [ ] 新增 `quantization/` 目录，存放各精度实测与部署脚本
+- [ ] 证据追踪日志归档到 `docs/archive/`
 
 ---
 
-## 许可与法律
+## 十、文档索引
 
-本仓库所有实测数据与文档按 **CC BY 4.0** 授权，脚本按 **MIT** 授权。Qwen3.8 系列模型权重遵循其原始许可证（Apache-2.0 / Qwen 许可）。
+- `docs/qwen4-evidence-log.md` — 逐条证据与可信度评级
+- `docs/qwen4-spec-expectations.md` — 规格预期的推导过程
+- [`docs/qwen3.8-benchmark-archive.md`](./docs/qwen3.8-benchmark-archive.md) — 上一代实测档案（原仓库内容）
+- [`docs/qwen3.8-benchmark-archive.en.md`](./docs/qwen3.8-benchmark-archive.en.md) — English archive
+- `assets/qwen4-*.svg` — Qwen4 追踪图表
 
-## 致谢
+---
 
-Qwen 团队（Qwen3.8 / Flash-Next 基座）· NInfer-all 与 llama.cpp 社区 · esatapedico（TWIN-TURBO NVFP4）· nerkyor（Coder390 后训练）· ISTA-DASLab（GSQ-RCO 量化）· 桌面与笔记本 5090 上所有先行者的公开实测。
+> **免责声明**：本仓库聚合公开信息，不对未发布模型做任何确定性承诺。所有「预期」均标注证据等级，官方发布前请勿据此安排生产或采购决策。
