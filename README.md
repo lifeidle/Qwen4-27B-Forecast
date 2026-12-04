@@ -1,3 +1,47 @@
+# Qwen4-27B Forecast
+
+> 从 Qwen3.8-27B 实测，到 Qwen4-27B 追踪 —— 同一个 27B 甜点尺寸，一块 24GB 显卡的持续记录。
+
+[English →](./README_EN.md) ｜ [原始实测档案 →](#qwen38-27b-实测档案) ｜ [证据日志 →](./docs/qwen4-evidence-log.md)
+
+---
+
+## 🔴 Qwen4-27B 最新消息（倒序 · 最新在最上）
+
+> 等级：🟢 一手 ｜ 🟡 代码线索/媒体转述 ｜ 🔴 社区传闻/恶搞
+> 再次更新：2026-12-04。**27B 权重仍未发布。**
+
+| 时间 | 消息 | 等级 | 来源 |
+|---|---|:---:|---|
+| **12-04 13:30** | **35B-A3B 完整规格披露**：256 专家、每层 8 路由+1 共享；语言 35B + n-gram 20B + MTP 2B；AA 智能指数 25 分，单任务成本 0.55 美元（Qwen3.8-27B 的 1/6）；Unsloth 3-bit 量化 18GB 内存可跑。原文明确「率先开源的是 35B，而非开发者期待的 27B」 | 🟢 | [智东西/腾讯新闻](https://news.qq.com/rain/a/20261204A0925T00) |
+| **12-04** | **Hugging Face 官方博客发文**《Welcome Qwen 4: Cutting-edge intelligence on-device》，主打端侧；**未公布任何参数、license、日期**，也未提 27B | 🟢 | [HF Blog](https://huggingface.co/blog/qwen4) |
+| **12-04 02:09 UTC** | Transformers **v5.26.0** 正式发布，Qwen4 / Qwen4 MoE 进入 stable，示例 checkpoint 为 `Qwen/Qwen4-27B` | 🟢 | [GitHub Releases](https://github.com/huggingface/transformers/releases) |
+| **12-03** | PR #51678「Add qwen4」合并（vasqu，20 commits / +6977 行），新增 `Qwen4ForCausalLM`、`Qwen4ForConditionalGeneration` | 🟢 | [PR #51678](https://github.com/huggingface/transformers/pull/51678) |
+| **12-01** | Qwen4 三档型号在 OpenVINO / SGLang / ROCm 的 PR 中被同时点名：4B、27B（dense）、35B-A3B（MoE）；27B 在 Intel Arc Pro B70 上 INT4 测试 logits 匹配 CPU FP32 | 🟡 | [AlexTech](https://www.alextech.ai/en/news/qwen4-spotted-in-three-variants-across-openvino-sglang-and-rocm) |
+| **11-29** | X 用户 @ItsmeAjayKV 称「Qwen4-27B 采用 Loop Transformer」——**已被事实核查否证**：引用链属实，推断链零官方证据 | 🔴 | [BestHub 核查](https://besthub.dev/articles/qwen4-27b-loop-transformer-claim-fact-checking-the-viral-tweet-against-inkling-2-mini-7774071e017e) |
+| **11-26** | HF 出现「Qwen4-27B-Preview」页面，实为瑞克摇恶搞页（100% Rick, 0% 权重）；全站 52 个仓库皆为抢注，零真实权重 | 🔴 | [今日头条](https://www.toutiao.com/article/7712380299459494410) |
+| **11-16** | Qwen4-Max 发布：2.4T 总参 / 71B 激活 / 1M 上下文，仅 API 闭源；预告中小模型「陆续开源」 | 🟢 | 官方公告 |
+| **10-26** | Intel 内核 PR #22 泄露 27B 架构线索：5120 隐藏层 / 四路残差 / QSA / INT4；PR 后被删（现 404） | 🟡 | [虎嗅/AI前线](https://www.huxiu.com/article/4900440.html) |
+| **09-22** | 云栖大会官宣 Qwen4 系列，27B 列为开源权重档 | 🟢 | 官方 Keynote |
+
+### 当前判断
+
+代码支持已全部就位（transformers v5.26.0），**发布只差权重**。今天开源的是 35B-A3B（MoE）而非 27B，说明 Qwen4 首款开源型号走了 MoE 路线；27B 是否延续 dense、是否换架构，官方依旧无定论。按 Qwen3.8 节奏，27B 权重通常在旗舰发布后 10 天左右跟上，但仅供参考。
+
+### 图表
+
+| 时间线 | 证据分级 |
+|---|---|
+| ![时间线](./assets/qwen4-timeline.svg) | ![证据分级](./assets/qwen4-evidence-tiers.svg) |
+
+详细推导 → [规格预期](./docs/qwen4-spec-expectations.md) ｜ [证据日志](./docs/qwen4-evidence-log.md)
+
+---
+
+## Qwen3.8-27B 实测档案
+
+> 以下为原仓库完整实测记录，保留不动。27B 这个尺寸已经连续两代走 Apache 2.0，硬件账本可直接延续。
+
 # Qwen3.8 · RTX 5090 Laptop 24GB 极限实录
 
 **Qwen3.8 家族在这块 24GB 笔记本卡上的完整对决与定版 —— 27B Dense 双引擎路线，3 路并发 × 262K 满窗，短文并发 194.8 tok/s，每个数字都是服务端计时实测**
